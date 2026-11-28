@@ -7,8 +7,6 @@ unsigned setbits(unsigned x, int p, int n, unsigned y);
 int main() 
 {
 	printf("%d\n", setbits(180, 3, 13, 3));
-	printf("%d\n", setbits(183008257, 5, 5, 90161195));
-	printf("%d\n", setbits(183008257, 5, 5, 90161195));
 }
 
 unsigned setbits(unsigned x, int p, int n, unsigned y) 
