@@ -11,14 +11,7 @@ int main()
 
 int setbits(int x, int p, int n, int y) 
 {
-    int mask = 0;
-    int difference = 0;
-    p = 1 << p;
-    p = p & ~01777777777777777777777;
-    printf("p %d\n", p);
-    mask = y & n;
-    difference = x ^ mask;
-    x = difference ^ x;
-
+    // Get the difference between x and y
+    y = x ^ y;
 	return x;
 }
