@@ -3,14 +3,22 @@
 #include <limits.h>
 
 int setbits(int x, int p, int n, int y);
-int bitconverter(int decimal);
 
 int main() 
 {
-	printf("%d\n", setbits(180, 3, 13, 3));
+    printf("%d", setbits(180, 5, 5, 161));
 }
 
 int setbits(int x, int p, int n, int y) 
 {
-	return answer;
+    int mask = 0;
+    int difference = 0;
+    p = 1 << p;
+    p = p & ~01777777777777777777777;
+    printf("p %d\n", p);
+    mask = y & n;
+    difference = x ^ mask;
+    x = difference ^ x;
+
+	return x;
 }

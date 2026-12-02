@@ -1,0 +1,52 @@
+Decimal: 180
+Hex: 264
+10110100
+
+Decimal: 161
+Hex: 241
+10100001
+
+Position 5
+
+Rightmost 5
+10110100
+   ^
+   00001
+
+Decimal conversion: 161
+
+Zach's Hint: Flip the bits in x that differ to y
+- Line up x and y
+- Target bits land on the y's most rightmost bits
+
+Flip the bits that differ to y
+
+y & ~01F
+10110100
+00000001
+^
+00010101
+Difference
+
+10110100
+00010101
+^
+10100001
+Final result
+
+Convert position to decimal equivalent:
+1 -> 1
+2 -> 3
+
+1 >> 5
+10000
+
+p = p >> p + 1
+p & ~0;
+
+p = 5
+00001
+10000
+Shift by 5
+
+p & ~65535;
