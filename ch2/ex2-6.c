@@ -6,12 +6,31 @@ int setbits(int x, int p, int n, int y);
 
 int main() 
 {
-    printf("%d", setbits(180, 5, 5, 161));
+	// 161
+	printf("%d\n", setbits(180, 5, 5, 161));
+	printf("%d\n", setbits(3759, 12, 4, 4090));
 }
 
 int setbits(int x, int p, int n, int y) 
 {
-    // Get the difference between x and y
-    y = x ^ y;
+	int difference = 0;
+	int mask = 0;
+
+	// Get the difference between x and y
+	difference = x ^ y;
+
+	// Transpose the position for bit masking using unary
+	p = 1 << p;
+	p -= 1;
+
+	// Mask the difference
+	mask = difference & p;
+
+	// Shift the masked difference into the position
+	mask = mask << (p - n);
+
+	// XOR the difference to change x to the new bits
+	x = x ^ mask;	
+
 	return x;
 }
