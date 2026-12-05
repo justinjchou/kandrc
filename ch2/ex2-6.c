@@ -26,34 +26,33 @@ int main()
     printf("%d\n", 1 |~ 1);
     */
     printf("%d\n", setbits(180, 5, 5, 161));
-    printf("%d\n", setbits(3759, 12, 4, 161));
+    printf("%d\n", setbits(3759, 12, 4, 4090));
 }
 
 int setbits(int x, int p, int n, int y)
 {
     int mask = 0;
+    int rightmostx = 0;
+    int rightmosty = 0;
     mask = 1 << n;
     mask -= 1;
     // printf("mask %d\n", mask);
-    
-    // Mask off x and y with rightmost and position 
-    int rightmostx = 0;
-    int rightmosty = 0;
-    rightmostx = x & mask;
+
+    // Taking in the rightmost bits
     rightmosty = y & mask;
-    
-    // 20
-    // printf("rightmostx %d\n", rightmostx);
-    // 1
     // printf("rightmosty %d\n", rightmosty);
+    mask = mask << (p - n);
+    rightmosty = rightmosty << (p - n);
+    rightmostx = x & mask;
+    // printf("rightmostx %d\n", rightmostx);
     
     // Set the last 5 bits of x to zero using the mask
     x = x & ~ rightmostx;
-    printf("rightmostx %d\n", x);
+    // printf("rightmostx %d\n", x);
     
     // Turn turn them back on
     x = x | rightmosty; 
-    printf("rightmostx %d\n", x);
+    // printf("rightmostx %d\n", x);
 
-    return 0;
+    return x;
 }
