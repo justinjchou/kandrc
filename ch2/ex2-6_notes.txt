@@ -12,18 +12,53 @@ Rightmost 5
 
 Decimal conversion: 161
 
-Zach's Hint: Flip the bits in x that differ to y
-- Line up x and y
-- Target bits land on the y's most rightmost bits
-- Shift the bits on the return line
+Zach's Hint: 
+// Flip the bits in x that differ to y
+// Line up x and y
+// Target bits land on the y's most rightmost bits
+// Shift the bits on the return line
 
-Justin's Algo:
+Zach Hints v2:
+// Figure out how to mask it using int mask and the return line
+// Only use two lines
+
+1011 1001
+185
+1101 1010
+218
+
+p = 4; n = 3;
+1011 1001
+     ^
+     001
+1101 1010
+1101 0011
+211
+
+// Flip the bits in x that differ to y
+1011 1001
+^
+1101 1010
+0110 0011
+
+// Line up x and y
+0000 1101 1010
+<< shift by p
+0110 1101 0000
+
+// Target bits land on the y's most rightmost bits
+// 181 | difference
+0000 1011 1001
+&
+0110 1101 0000
+0000 1001 0000
+
+Justin's Algo v1:
 - Get the difference between x and y
-- [x] Transpose the position for bit masking 
+- [x] Transpose the position for bit masking by bit shifting
 - [x] Mask the difference
 - [x] Shift the rightmost bits into position
-- [x] | x with the rightmost to get the desired bits shifted
-- [x] XOR the difference to change x to the new bits
+- [ ] XOR the difference to change x to the new bits
 
 TEST 1
 - Get the difference between x and y
@@ -47,22 +82,11 @@ TEST 1
 << 
 00010101
 
-- [x] & x with the rightmost to get the desired bits shifted
-- This is the flipped bits between difference and the x
+// Take the original and XOR with the mask
 10110100
-&
-00010101
-
-- XOR rightmost and x
-00010101
 ^
-10110100
+00010101
 10100001
-
-10110100
-&
-10100001
-10100000
 
 TEST 2
 x: 3759
@@ -97,40 +121,8 @@ mask = difference & rightmost;
 <<
 0101 0000 0000 => 1280
 
-- [x] & x with the rightmost to get the desired bits shifted
-- This is the flipped bits between difference and the x
+// Take the original and XOR with the mask
 1110 1010 1111
-&
-0101 0000 0000 
-0100 0000 0000
-
-- [x] XOR fliped_bots and rightmost to get the final answer
-1111 1010 1111
-^
-0100 0000 0000
-
-- ~ complement x and the rightmost
-1111 1010 1111
+& ~
 0101 0000 0000
 1010 1010 1111
-
-~ Unary operator NOTES
-1
-&~
-1
-0
-
-1
-&~
-0
-1
-
-0
-&~
-1
-0
-
-0
-|~
-1
-1

@@ -1,0 +1,67 @@
+Justin's Algo v2:
+// Mask off x and y with rightmost and position 
+// Set the last 5 bits to zero 
+// Turn turn them back on
+
+----------------------------------------------------
+Decimal: 180
+10110100
+Decimal: 161
+10100001
+
+Position 5
+
+Rightmost 5
+10100001
+   ^
+   00001
+----------------------------------------------------
+
+// Mask off x and y with rightmost and position 
+1011 0100
+1010 0001
+int mask = 1 << n;
+mask -= 1;
+& mask
+mask = 0001 1111
+mask = 1 + 2 + 4 + 8 + 16 => 31
+0001 0100
+0000 0001
+
+// Set the last 5 bits of x to zero using the mask
+1011 0100
+& ~
+0001 1111
+1010 0000 => 32 + 128 = 160
+
+// Turn turn them back on
+1010 0000
+|
+0000 0001
+1010 0001
+----------------------------------------------------
+n = 4;
+p = 12;
+x: 3759
+1110 1010 1111
+y: 4090
+1111 1111 1010
+*
+1010 1010 1111
+Decimal: 2735
+
+x: 3759
+1110 1010 1111
+y: 4090
+1111 1111 1010
+^
+1010 1010 1111
+Decimal: 2735
+
+// Mask off x and y with rightmost and position 
+1110 1010 1111
+1111 1111 1010
+int mask = 1 << p;
+mask -= 1;
+mask = mask << n;
+1010 0000 0000 => 2560
