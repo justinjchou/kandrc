@@ -1,5 +1,6 @@
 Justin's Algo v2:
 // Mask off x and y with rightmost and position 
+// Shift to the position needed to set to mask off
 // Set the last 5 bits to zero 
 // Turn turn them back on
 
@@ -86,3 +87,23 @@ x = x | rightmosty;
 0000 0001
 1010 0001
 ----------------------------------------------------
+
+/*
+// 1
+printf("%d\n", 1 &~ 0);
+// 0
+printf("%d\n", 0 &~ 1);
+// 0
+printf("%d\n", 0 &~ 0);
+// 0
+printf("%d\n", 1 &~ 1);
+
+// -1 
+printf("%d\n", 1 |~ 0);
+// -2
+printf("%d\n", 0 |~ 1);
+// -1
+printf("%d\n", 0 |~ 0);
+// -1
+printf("%d\n", 1 |~ 1);
+*/

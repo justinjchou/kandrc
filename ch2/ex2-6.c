@@ -6,25 +6,6 @@ int setbits(int x, int p, int n, int y);
 
 int main()
 {
-    /*
-    // 1
-    printf("%d\n", 1 &~ 0);
-    // 0
-    printf("%d\n", 0 &~ 1);
-    // 0
-    printf("%d\n", 0 &~ 0);
-    // 0
-    printf("%d\n", 1 &~ 1);
-    
-    // -1 
-    printf("%d\n", 1 |~ 0);
-    // -2
-    printf("%d\n", 0 |~ 1);
-    // -1
-    printf("%d\n", 0 |~ 0);
-    // -1
-    printf("%d\n", 1 |~ 1);
-    */
     printf("%d\n", setbits(180, 5, 5, 161));
     printf("%d\n", setbits(3759, 12, 4, 4090));
 }
@@ -34,6 +15,10 @@ int setbits(int x, int p, int n, int y)
     int mask = 0;
     int rightmostx = 0;
     int rightmosty = 0;
+    int shifter = p - n;
+    if (shifter < 0) {
+        return x;
+    }
     mask = 1 << n;
     mask -= 1;
     // printf("mask %d\n", mask);
@@ -41,8 +26,8 @@ int setbits(int x, int p, int n, int y)
     // Taking in the rightmost bits
     rightmosty = y & mask;
     // printf("rightmosty %d\n", rightmosty);
-    mask = mask << (p - n);
-    rightmosty = rightmosty << (p - n);
+    mask = mask << (shifter);
+    rightmosty = rightmosty << (shifter);
     rightmostx = x & mask;
     // printf("rightmostx %d\n", rightmostx);
     

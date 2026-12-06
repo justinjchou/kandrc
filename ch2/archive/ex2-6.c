@@ -33,7 +33,8 @@ int setbits(int x, int p, int n, int y)
         // 1111 1111 1111
         // 1111 1111 1111 0000 
 
-    return x = (x & ((1 << n) - 1)) &~ (y << shift); 
+M - Vi IMproved 9.2 (2026 Feb 14, compiled Nov 09 2026 00:00:00)
+	return x = (x & ((1 << n) - 1)) &~ (y << shift); 
 }
 /*
 int setbits(int x, int p, int n, int y) 
