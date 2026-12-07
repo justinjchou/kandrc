@@ -2,20 +2,17 @@
 
 #include <stdio.h>
 
+int invert (int x, int p, int n);
 int main()
 {
-    // 0
-    printf("%d\n", 1 & ~1);
-    // 1
-    printf("%d\n", 1 & ~0);
-    // 0
-    printf("%d\n", 0 & ~1);
-    // 0
-    printf("%d\n", 0 & ~0);
+	// 165
+	printf("%d\n", invert(170, 4, 0);
+	// 160
+	printf("%d\n", invert(191, 5, 0);
+}
 
+int invert (int x, int p, int n)
+{
 
-    printf("%d\n", 1 | ~1);
-    printf("%d\n", 1 | ~0);
-    printf("%d\n", 0 | ~1);
-    printf("%d\n", 0 | ~0);
+	return x;
 }
