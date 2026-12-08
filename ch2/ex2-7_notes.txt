@@ -1,28 +1,53 @@
 /* Exercise 2-7 Write a function invert(x,p,n) that returns x with the n bits that begin at position p inverted (i.e., 1 changed into 0 and vice versa), leaving the others unchanged. */
 
-170
-n = 
-1010 1010
-     ^       
-p = 4
-x = 
-165
-1010 0101
-
-191
-1011 1111
+187
+1011 1011
+   ^ ^^
 p = 5
-160
-1010 0000
+n = 3
+167
+1010 0111
 
-80
-0101 0000
+// 4015
+1111 1010 1111
+     ^^^^
 p = 8
-175
-1010 1111
+n = 4
+
+// 3935
+1111 0101 1111
 
 Algo v1
-// Mask off the last n bits
-// Shift mask into p position
-// Flip the mask
-// OR the flipped mask with x
+// Mask off the n bits at p
+// XOR with the mask 
+
+Test 1 (187)
+Mask 
+int mask = 1 << (n);
+// 8
+1000
+mask -= 1;
+// 7
+111
+mask = mask << (p - 1);
+// 28
+0001 1100
+
+// XOR with the mask 
+187
+1011 1011
+^
+0001 1100
+1010 0111
+
+Test 2 (4015)
+1111 1010 1111
+// 240
+0000 1111 0000
+
+// XOR with the mask
+1111 1010 1111
+^
+0000 1111 0000
+// 3935
+1111 0101 1111

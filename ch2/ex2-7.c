@@ -5,14 +5,20 @@
 int invert (int x, int p, int n);
 int main()
 {
-	// 165
-	printf("%d\n", invert(170, 4, 0);
-	// 160
-	printf("%d\n", invert(191, 5, 0);
+    printf("%d\n", invert(187, 5, 3));
+    printf("%d\n", invert(4015, 8, 4));
 }
 
 int invert (int x, int p, int n)
 {
+    // Mask off the n bits at p
+    int mask = 1 << (n);
+    mask -= 1;
+    mask = mask << (p - n);
+    // printf("mask %d\n", mask);
+
+    // XOR with the mask
+    x = x ^ mask;
 
 	return x;
 }
