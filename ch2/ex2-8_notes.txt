@@ -1,12 +1,65 @@
 Exercise 2-8. Write a function rightrot(x,n) that returns the value of the integer x rotated to the right by n positions.
 
-1010 1111
+3759
+1110 1010 1111
 n = 4
-1111 1010
+rightright(3759, 4)
+4074
+1111 1110 1010
 
-1111 0000 1010
-n = 4
-1010 1111 0000
+506
+0001 1111 1010
+n = 1
+253
+0000 1111 1101
+
+Algo v2
+// Store rightmost n bits as int rightmost
+// Shift over x by n bits
+// Use the unary operator to flip all bits from 0 to 1
+// Take rightmost and use it to shift the front n bits
+// Shift bits over to the front 
+
+// Store rightmost n bits as int rightmost
+// 3759
+1110 1010 1111
+int mask = 1 << (n); 
+mask -=1;
+int rightmost = mask | x;
+// 15
+0000 0000 1111
+
+// while loop that runs through and gets the length?
+int shift = x;
+while (shift != 0)
+{
+	shift = x << 1; 
+	++length;
+}
+// 12
+
+// Take length and then shift over 1 by length
+shift = 1;
+// 4095
+1111 1111 1111
+
+// Shift mask by length - n
+mask = mask << length - n;
+// 3840
+1111 0000 0000
+
+// Shift over x by n bits
+1110 1010 1111
+int shift = x >> n;
+// 234
+0000 1110 1010
+
+// | the mask and the shifted x
+0000 1110 1010
+1111 0000 0000
+|
+1111 1110 1010
+
 
 Algo v1
 // Shift over intermediate variable to the left and right
@@ -14,9 +67,5 @@ Algo v1
 
 // Shift over intermediate variable to the left and right
 int left_intermediate = 0;
-1010 1111 0000
-
-int right_intermediate = 0;
-0000 0000 1010 
 
 // Take the left and right intermediates and bit flip the integer x
