@@ -14,7 +14,7 @@ int invert (int x, int p, int n)
     // Mask off the n bits at p
     int mask = 1 << (n);
     mask -= 1;
-    mask = mask << (p - n);
+    mask = mask << (p - n + 1);
     // printf("mask %d\n", mask);
 
     // XOR with the mask

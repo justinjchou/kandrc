@@ -1,0 +1,22 @@
+Exercise 2-8. Write a function rightrot(x,n) that returns the value of the integer x rotated to the right by n positions.
+
+1010 1111
+n = 4
+1111 1010
+
+1111 0000 1010
+n = 4
+1010 1111 0000
+
+Algo v1
+// Shift over intermediate variable to the left and right
+// Mask the intermediates
+
+// Shift over intermediate variable to the left and right
+int left_intermediate = 0;
+1010 1111 0000
+
+int right_intermediate = 0;
+0000 0000 1010 
+
+// Take the left and right intermediates and bit flip the integer x
