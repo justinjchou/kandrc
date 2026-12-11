@@ -1,4 +1,6 @@
-// Exercise 2-9. In a two's complement number system, x &= (x-1) deletes the rightmost 1-bit in x. Explain why. Use this observation to write a faster version of bitcount .
+// Exercise 2-9. In a two's complement number system, x &= (x-1) deletes the rightmost 1-bit in x. Explain why. Use this observation to write a faster version of bitcount.
+
+// Explanation: Subtracting 1 deletes the rightmost 1 in an int
 
 x &= (x - 1) 
 First we subtract 1, then and the two numbers to get the new one.
@@ -24,4 +26,38 @@ bitcount (faster) v1
 111 => 7
 011 => 3
 
+// Algo v2
+// Subtract 1 and assign x, add length
+
+7 -> 6 -> 2 -> 0
+111
+110
+010
+0
+
+240 -> 224 -> 96 -> 32 -> 0
+1111 0000
+-1
+1110 1111
+&
+1110 0000
+
+1110 0000
+0110 0000
+0010 0000
+0
+
+// Algo v1
+// subtract and increment length (b)?
+
+// Testing
 for (b = 0; x &= (x - 1); x >>= 1)
+
+// Test 1 (wrong)
+while (x != 0)
+{
+	if (x & 01)
+	    ++b;
+	x &= (x - 1);
+	printf("b %d\n", b);
+}
