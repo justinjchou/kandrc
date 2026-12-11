@@ -3,6 +3,7 @@
 #include <stdio.h>
 
 int lower(int c);
+int lower1(int c);
 
 int main() 
 {
@@ -16,6 +17,17 @@ int main()
 	printf("%c\n", lower('b'));
 	// e
 	printf("%c\n", lower('e'));
+	// lower1
+	// a
+	printf("%c\n", lower1('A'));
+	// z
+	printf("%c\n", lower1('Z'));
+	// 1
+	printf("%c\n", lower1('1'));
+	// b
+	printf("%c\n", lower1('b'));
+	// e
+	printf("%c\n", lower1('e'));
 }
 
 int lower(int c)
@@ -24,4 +36,9 @@ int lower(int c)
 		return c + 'a' - 'A';
 	else
 		return c;
+}
+
+int lower1(int c)
+{
+	return c = (c >= 'A' && c <= 'Z') ? (c + 'a' - 'A') : c;
 }
