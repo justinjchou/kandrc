@@ -1,5 +1,18 @@
 // Exercise 3-1. Our binary search makes two tests inside the loop, when one would suffice (at the price of more tests outside.) Write a version with only one test inside the loop and measure the difference in run-time.
 
+// Algo v3
+Check for middle to see if it is higher or lower than x
+If x is greater or equal to v[mid] then set the midpoint again
+- In other words not equals to 
+
+I think we truncate half the array, then do the while loop to check for if mid is greater than or lower
+
+// Algo v2 (Justin)
+Outside loop:
+- check if x is greater than or equal to v[mid]
+// What needs to be checked inside the while?
+// Check if greater than (or lower) than mid
+
 // Algo v1
 While low is less than or equal to high:
 - Mid is set to (low + high) / 2;
