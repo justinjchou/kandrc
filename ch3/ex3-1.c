@@ -3,25 +3,35 @@
 #include <stdio.h>
 #include <stdlib.h>
 // #define MAX 10000000
-#define MAXTEST 8
+#define MAXTEST 5
 
 // int v[MAX];
-int v[MAXTEST];
+// int v[MAXTEST];
 
 int binsearch(int x, int v[], int n);
 
 int main()
 {
-    v[0] = 1;
-    v[1] = 2;
-    v[2] = 3;
-    v[3] = 4;
+    int v[5];
+    int oops = 0;
+
+    v[0] = 0;
+    v[1] = 1;
+    v[2] = 2;
+    v[3] = 3;
+    v[4] = 4;
     v[5] = 5;
     v[6] = 6;
     v[7] = 7;
     v[8] = 8;
+    v[9] = 9;
 
-    printf("%d\n", binsearch(3, v, MAXTEST));
+    for (int i = 0; i < 10; ++i) 
+    {
+        printf("%d\n", v[i]);
+    }
+    printf("%d\n", oops);
+
     /*
     for (int i = 0; i < MAX; ++i)
     {
@@ -44,6 +54,20 @@ int binsearch(int x, int v[], int n)
     // printf("low %d\n", low);
     // printf("mid %d\n", mid);
     // printf("high %d\n", high);
+    mid = (low + high) / 2;
+    if (x < v[mid]) {
+        high = mid - 1;
+    }
+    while (low <= high) {
+        mid = (low + high) / 2;
+        if (x > v[mid]) {
+            low = mid + 1;
+        }
+        else {
+            return mid;
+        }
+    }
+    /*
     while (low <= high) {
         mid = (low + high) / 2;
         if (x < v[mid]) {
@@ -56,5 +80,6 @@ int binsearch(int x, int v[], int n)
             return mid;
         }
     }
+    */
     return -1; /* no match */
 }
