@@ -1,6 +1,9 @@
 // Exercise 3-1. Our binary search makes two tests inside the loop, when one would suffice (at the price of more tests outside.) Write a version with only one test inside the loop and measure the difference in run-time.
 
 Notes
+Zach hint:
+try letting the loop narrow the range down until there is only one spot left and check for a match once you are outside
+
 Question: How to remove one of the tests and put it outside?
 
 Can move the two tests outside but it won't work properly.
