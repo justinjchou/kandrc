@@ -18,6 +18,7 @@ int main()
 			case ' ':
 			case '\n':
 			case '\t':
+				printf("%d\n", c);
 				nwhite++;
 				break;
 			default:
