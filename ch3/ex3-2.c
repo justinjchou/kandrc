@@ -2,33 +2,82 @@
 
 #include <stdio.h>
 
+#define LENGTH 10
+
+// Copies string t to s
+void escape(char s[], char t[]);
+void escape_reverse (char u[], char v[]);
+
 int main()
 {
-	int c, i, nwhite, nother, ndigit[10];
+    char s[LENGTH] = {'a', 'b', 'c', '\t', 'e', '\n', 'g', 'h', 'i', '\0'};
+    char t[LENGTH + 2];
 
-	nwhite = nother = 0;
-	for (i = 0; i < 10; i++)
-		ndigit[i] = 0;
-	while ((c = getchar()) != EOF) {
-		switch (c) {
-			case '0': case '1': case '2': case '3': case '4':
-			case '5': case '6': case '7': case '8': case '9':
-				ndigit[c-'0']++;
-				break;
-			case ' ':
-			case '\n':
-			case '\t':
-				printf("%d\n", c);
-				nwhite++;
-				break;
-			default:
-				nother++;
-				break;
-		}
-	}
-	printf("digits =");
-	for (i = 0; i < 10; i++)
-		printf(" %d", ndigit[i]);
-	printf(", white space = %d, other = %d\n", nwhite, nother);
+    char u[LENGTH] = {'a', 'b', '\\', 't', '\\', 'n', 'g', 'h', 'i', '\0'};
+    char v[LENGTH - 2];
+
+    escape_reverse(u, v);
+    printf("%s\n", v);
+    escape(s, t);
+    printf("%s\n", t);
+
+
 	return 0;
+}
+
+
+void escape_reverse (char u[], char v[])
+{
+    int j = 0;
+    for (int i = 0; i < LENGTH; i++)
+    {
+        // printf("u[i] %c\n", u[i]);
+        if (u[i] == '\\' && u[i + 1] == 't')
+        {
+            u[i] = '\t';
+        }
+        if (u[i] == '\\' && u[i + 1] == 'n')
+        {
+            u[i] = '\n';
+        }
+        switch(u[i] + u[i + 1]) {
+            case '\t':
+                v[j] = u[i];
+                --j;
+                ++i;
+                break;
+            case '\n':
+                v[j] = u[i];
+                --j;
+                ++i;
+            default:
+                v[j] = u[i];
+                ++j;
+                break;
+        }
+    }
+}
+
+void escape(char s[], char t[])
+{
+    int j = 0;
+    for (int i = 0; i < LENGTH; i++)
+    {
+        switch(s[i]) {
+            case '\t':
+                t[j] = '\\';
+                t[j + 1] = 't';
+                j += 2;
+                break;
+            case '\n':
+                t[j] = '\\';
+                t[j + 1] = 'n';
+                j += 2;
+                break;
+            default:
+                t[j] = s[i];
+                ++j;
+                break;
+        }
+    }
 }
