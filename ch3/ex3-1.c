@@ -31,21 +31,12 @@ int binsearch(int x, int v[], int n)
 
     while (low <= high) {
         mid = (low + high) / 2;
-        if (x < v[mid]) {
+        if (x < v[mid])
             high = mid - 1;
-        }
-        else if (x > v[mid]) {
+        else if (x > v[mid])
             low = mid + 1;
-        }
-        else {
-            break;
-        }
-        printf("low %d\n", low);
-        printf("mid %d\n", mid);
-        printf("high %d\n", high);
-    }
-    if (x == v[mid]) {
-        return mid;
+        else 
+            return  mid;
     }
     return -1; /* no match */
 }
