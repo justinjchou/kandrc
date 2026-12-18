@@ -26,11 +26,7 @@ void expand(char s1[], char s2[])
 {
     int i = 0;
     int j = 0;
-<<<<<<< HEAD
-    int startalpha, end, startnum, end1;
-=======
     int startalpha, endalpha, startnum, endnum;
->>>>>>> 0bcd36503d363fdc7b5e3f800d6bf5341d647209
     bool leading = false;
     bool trailing = false;
 
@@ -42,11 +38,7 @@ void expand(char s1[], char s2[])
     }
     else {
         startalpha = s1[0];
-<<<<<<< HEAD
-        // printf("startalpha %c\n", startalpha);
-=======
         printf("startalpha %c\n", startalpha);
->>>>>>> 0bcd36503d363fdc7b5e3f800d6bf5341d647209
         ++i;
     }
     // Goes through s1 and gets the endalpha when we see the terminating character
@@ -61,11 +53,7 @@ void expand(char s1[], char s2[])
         // Check for 0-9 and no null terminator for startnum
         else if ((s1[i] != '-') && (s1[i] >= '0' && s1[i] <= '9') && (s1[i + 1] != '\0')) {
             startnum = s1[i];
-<<<<<<< HEAD
-            printf("startnum %c\n", startnum);
-=======
             // printf("startnum %c\n", startnum);
->>>>>>> 0bcd36503d363fdc7b5e3f800d6bf5341d647209
         }
         // Check for 0-9 and null terminator for endnum
         else if ((s1[i] != '-') && (s1[i] >= '0' && s1[i] <= '9') && (s1[i + 1] == '\0')) {
@@ -81,26 +69,15 @@ void expand(char s1[], char s2[])
     if (leading == true) {
         printf("-");
     }
-<<<<<<< HEAD
-    // Run through a loop from startalpha to end and print out the characters in between
-    for (i = startalpha; i <= end; ++i)
-=======
     // Run through a loop from startalpha to endalpha and print out the characters in between
     for (i = startalpha; i <= endalpha; ++i)
->>>>>>> 0bcd36503d363fdc7b5e3f800d6bf5341d647209
     {
         printf("%c", startalpha + j);
         ++j;
     }
-<<<<<<< HEAD
-    // Run through a loop from startnum to end1 to print out the characters in between
-    j = 0;
-    for (i = startnum; i <= end1; ++i)
-=======
     // Run through a loop from startnum to endnum to print out the characters in between
     j = 0;
     for (i = startnum; i <= endnum; ++i)
->>>>>>> 0bcd36503d363fdc7b5e3f800d6bf5341d647209
     {
         printf("%c", startnum + j);
         ++j;
