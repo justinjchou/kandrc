@@ -29,11 +29,15 @@ void expand(char s1[], char s2[])
     int startalpha, endalpha, startnum, endnum;
     bool leading = false;
     bool trailing = false;
+    bool numstart = false;
 
+    if ((s1[0] >= '0' && s1[0] <= '9') || (s1[1] >= '0' && s1[1] < = '9')) {
+	    numstart = true;
+    }
     // Checking for leading -
     if (s1[0] == '-') {
         leading = true;
-        startalpha = s1[1];
+	startalpha = s1[1];
         i += 2;
     }
     else {
