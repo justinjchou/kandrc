@@ -26,19 +26,19 @@ void expand(char s1[], char s2[])
 {
     int i = 0;
     int j = 0;
-    int start, end, start1, end1;
+    int startalpha, end, startnum, end1;
     bool leading = false;
     bool trailing = false;
 
     // Checking for leading -
     if (s1[0] == '-') {
         leading = true;
-        start = s1[1];
+        startalpha = s1[1];
         i += 2;
     }
     else {
-        start = s1[0];
-        // printf("start %c\n", start);
+        startalpha = s1[0];
+        // printf("startalpha %c\n", startalpha);
         ++i;
     }
     // Goes through s1 and gets the end when we see the terminating character
@@ -50,10 +50,10 @@ void expand(char s1[], char s2[])
             end = s1[i];
             // printf("end %c\n", end);
         }
-        // Check for 0-9 and no null terminator for start1
+        // Check for 0-9 and no null terminator for startnum
         else if ((s1[i] != '-') && (s1[i] >= '0' && s1[i] <= '9') && (s1[i + 1] != '\0')) {
-            start1 = s1[i];
-            printf("start1 %c\n", start1);
+            startnum = s1[i];
+            printf("startnum %c\n", startnum);
         }
         // Check for 0-9 and null terminator for end1
         else if ((s1[i] != '-') && (s1[i] >= '0' && s1[i] <= '9') && (s1[i + 1] == '\0')) {
@@ -69,17 +69,17 @@ void expand(char s1[], char s2[])
     if (leading == true) {
         printf("-");
     }
-    // Run through a loop from start to end and print out the characters in between
-    for (i = start; i <= end; ++i)
+    // Run through a loop from startalpha to end and print out the characters in between
+    for (i = startalpha; i <= end; ++i)
     {
-        printf("%c", start + j);
+        printf("%c", startalpha + j);
         ++j;
     }
-    // Run through a loop from start1 to end1 to print out the characters in between
+    // Run through a loop from startnum to end1 to print out the characters in between
     j = 0;
-    for (i = start1; i <= end1; ++i)
+    for (i = startnum; i <= end1; ++i)
     {
-        printf("%c", start1 + j);
+        printf("%c", startnum + j);
         ++j;
     }
     // If we saw a trailing - we print it out here
