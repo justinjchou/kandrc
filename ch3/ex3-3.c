@@ -27,58 +27,93 @@ void expand(char s1[], char s2[])
     int i = 0;
     int j = 0;
     int startalpha, endalpha, startnum, endnum;
-    bool leading = false;
+    // Beginning of number and alphabet array
+    bool beginalpha = false;
+    bool beginnum = false;
+    // Do we see an alphabet first?
+    bool firstalpha = false;
+    // bool leading = false;
     // bool trailing = false;
-    bool alphastart = false;
-    bool numstart = false;
-    bool alphafirst = true;
 
-    // Goes through s1 and gets the endalpha when we see the terminating character
-    // Checking for trailing -
+    // Goes through the input array
     while (s1[i] != '\0')
     {
-        // If we see an a or z in the first characters, set s1[i] and alphastart to true
-        if ((s1[i] >= 'a' && s1[i] <= 'z') && alphastart == false) {
-            s2[i] = s1[i];
-            alphastart = true;
-            if (i >= 2)
-                alphafirst = true;
+        // If we see an a or z in the first characters, set s1[i] and beginalpha to true if it's the first in sequence
+        if ((s1[i] >= 'a' && s1[i] <= 'z') && beginalpha == false) {
+            startalpha = s1[i];
+            beginalpha = true;
+            // IF we haven't see a number first, then we've seen an alphabet first
+            if (beginnum == false)
+                firstalpha = true;
             // printf("startalpha %c", startalpha);
         }
-        else if (alphastart == true) {
-            s2[i] = s1[i];
+        else if ((s1[i] >= 'a' && s1[i] <= 'z') && beginalpha == true) {
+            endalpha = s1[i];
             // printf("endalpha %c\n", endalpha);
         }
-        else if ((s1[i] >= '0' && s1[i] <= '9') && numstart == false) {
-            s2[i] = s1[i];
-            numstart = true;
-            // printf("startnum %c\n", startnum);
+        else if ((s1[i] >= '0' && s1[i] <= '9') && beginnum == false) {
+            startnum = s1[i];
+            beginnum = true;
+            printf("startnum %c\n", startnum);
         }
-        else if (numstart == true) {
-            s2[i] = s1[i];
-            // printf("endnum %c\n", endnum);
+        else if ((s1[i] >= '0' && s1[i] <= '9') && beginnum == true) {
+            endnum = s1[i];
+            printf("endnum %c\n", endnum);
         }
         ++i;
     }
+    /*
     // If we saw a leading - we print it out here
     if (leading == true) {
         printf("-");
     }
+    */
+
     // Run through a loop from startalpha to endalpha and print out the characters in between
-    for (i = startalpha; i <= endalpha; ++i)
-    {
-        printf("%c", startalpha + j);
-        ++j;
+    if (firstalpha == true) {
+        for (i = startalpha; i <= endalpha; ++i)
+        {
+            printf("%c", startalpha + j);
+            ++j;
+        }
+        j = 0;
     }
     // Run through a loop from startnum to endnum to print out the characters in between
-    j = 0;
-    for (i = startnum; i <= endnum; ++i)
-    {
-        printf("%c", startnum + j);
-        ++j;
+    else {
+        for (i = startnum; i <= endnum; ++i)
+        {
+            printf("%c", startnum + j);
+            ++j;
+        }
+        /*
+        // If we saw a trailing - we print it out here
+        if (trailing == true) {
+            printf("-");
+        }
+        */
+        j = 0;
     }
-    // If we saw a trailing - we print it out here
-    if (trailing == true) {
-        printf("-");
+    // alpha was second so we do this
+    if (firstalpha == false) {
+        for (i = startalpha; i <= endalpha; ++i)
+        {
+            printf("%c", startalpha + j);
+            ++j;
+        }
+        j = 0;
+    }
+    else {
+        for (i = startnum; i <= endnum; ++i)
+        {
+            printf("%c", startnum + j);
+            ++j;
+        }
+        /*
+        // If we saw a trailing - we print it out here
+        if (trailing == true) {
+            printf("-");
+        }
+        */
+        j = 0;
     }
 }
