@@ -28,44 +28,35 @@ void expand(char s1[], char s2[])
     int j = 0;
     int startalpha, endalpha, startnum, endnum;
     bool leading = false;
-    bool trailing = false;
+    // bool trailing = false;
+    bool alphastart = false;
     bool numstart = false;
+    bool alphafirst = true;
 
-    if ((s1[0] >= '0' && s1[0] <= '9') || (s1[1] >= '0' && s1[1] < = '9')) {
-	    numstart = true;
-    }
-    // Checking for leading -
-    if (s1[0] == '-') {
-        leading = true;
-	startalpha = s1[1];
-        i += 2;
-    }
-    else {
-        startalpha = s1[0];
-        printf("startalpha %c\n", startalpha);
-        ++i;
-    }
     // Goes through s1 and gets the endalpha when we see the terminating character
     // Checking for trailing -
     while (s1[i] != '\0')
     {
-        // printf("s1[i] %c\n", s1[i]);
-        if ((s1[i] != '-') && (s1[i] >= 'a' && s1[i] <= 'z')) {
-            endalpha = s1[i];
+        // If we see an a or z in the first characters, set s1[i] and alphastart to true
+        if ((s1[i] >= 'a' && s1[i] <= 'z') && alphastart == false) {
+            s2[i] = s1[i];
+            alphastart = true;
+            if (i >= 2)
+                alphafirst = true;
+            // printf("startalpha %c", startalpha);
+        }
+        else if (alphastart == true) {
+            s2[i] = s1[i];
             // printf("endalpha %c\n", endalpha);
         }
-        // Check for 0-9 and no null terminator for startnum
-        else if ((s1[i] != '-') && (s1[i] >= '0' && s1[i] <= '9') && (s1[i + 1] != '\0')) {
-            startnum = s1[i];
+        else if ((s1[i] >= '0' && s1[i] <= '9') && numstart == false) {
+            s2[i] = s1[i];
+            numstart = true;
             // printf("startnum %c\n", startnum);
         }
-        // Check for 0-9 and null terminator for endnum
-        else if ((s1[i] != '-') && (s1[i] >= '0' && s1[i] <= '9') && (s1[i + 1] == '\0')) {
-            endnum = s1[i];
+        else if (numstart == true) {
+            s2[i] = s1[i];
             // printf("endnum %c\n", endnum);
-        }
-        else if (s1[i + 1] == '\0') {
-            trailing = true;
         }
         ++i;
     }
