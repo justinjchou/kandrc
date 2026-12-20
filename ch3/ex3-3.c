@@ -27,7 +27,7 @@ void expand(char s1[], char s2[])
     int i = 0;
     int j = 0;
     int startalpha, endalpha, startnum, endnum;
-    // Beginning of number and alphabet array
+    // Beginning of number or alphabet as first in array 
     bool beginalpha = false;
     bool beginnum = false;
     // Do we see an alphabet or number first?
