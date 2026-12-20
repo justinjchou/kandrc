@@ -47,8 +47,10 @@ void expand(char s1[], char s2[])
             // printf("startalpha %c\n", startalpha);
             beginalpha = true;
             // IF we haven't see a number first, then we've seen an alphabet first
-            if (beginnum == false)
+            if (beginnum == false) {
                 firstalpha = true;
+		// printf("firstalpha %b\n", firstalpha);
+	    }	
             // printf("startalpha %c", startalpha);
         }
         else if ((s1[i] >= 'a' && s1[i] <= 'z') && beginalpha == true) {
@@ -58,11 +60,11 @@ void expand(char s1[], char s2[])
         else if ((s1[i] >= '0' && s1[i] <= '9') && beginnum == false) {
             startnum = s1[i];
             beginnum = true;
-            // printf("startnum %c\n", startnum);
+            printf("startnum %c\n", startnum);
         }
         else if ((s1[i] >= '0' && s1[i] <= '9') && beginnum == true) {
             endnum = s1[i];
-            // printf("endnum %c\n", endnum);
+            printf("endnum %c\n", endnum);
         }
         ++i;
     }
@@ -113,41 +115,7 @@ void expand(char s1[], char s2[])
             ++j;
         }
     }
-    // alpha was second so we do this
-    if (firstalpha == false) {
-        /*
-        for (i = startalpha; i <= endalpha; ++i)
-        {
-            printf("%c", startalpha + j);
-            ++j;
-        }
-        */
-        for (i = startalpha; i <= endalpha; ++i)
-        {
-            s2[j] = startalpha + i; 
-            ++j;
-        }
-    }
-    else {
-        /*
-        for (i = startnum; i <= endnum; ++i)
-        {
-            printf("%c", startnum + j);
-            ++j;
-        }
-        */
-        for (i = startnum; i <= endnum; ++i)
-        {
-            s2[j] = startnum + i; 
-            ++j;
-        }
-    }
-    // If we saw a trailing - we print it out here
-    /*
-    if (trailingdash == true) {
-        printf("-");
-    }
-    */
+
     if (trailingdash == true) {
         s2[j] = '-';
         s2[j + 1] = '\0';
