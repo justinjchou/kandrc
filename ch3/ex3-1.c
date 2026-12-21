@@ -29,6 +29,20 @@ int binsearch(int x, int v[], int n)
     low = 0;
     high = n - 1;
 
+
+    mid = (low + high) / 2;
+    if (x <= v[mid]) {
+	    while (low < high) {
+		    high = mid;
+	    }
+    }
+    else {
+	    low = mid + 1;
+    }
+    if (v[low] == x) {
+	    return low;
+    }
+    /*
     while (low <= high) {
         mid = (low + high) / 2;
         if (x < v[mid])
@@ -38,5 +52,6 @@ int binsearch(int x, int v[], int n)
         else 
             return  mid;
     }
+    */
     return -1; /* no match */
 }

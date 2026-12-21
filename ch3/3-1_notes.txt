@@ -5,6 +5,9 @@ Zach hint:
 try letting the loop narrow the range down until there is only one spot left and check for a match once you are outside
  try removing the break and doing just one comparison inside the loop to narrow low and high down until they meet then check if the element at the final spot is the same
 
+Solution:
+loop while low < high using only if (x <= v[mid]) high = mid; else low = mid + 1; (without printing inside the loop) then return low after the loop if v[low] == x or -1 otherwise
+
 Question: How to remove one of the tests and put it outside?
 
 Can move the two tests outside but it won't work properly.
