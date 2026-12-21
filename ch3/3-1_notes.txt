@@ -1,5 +1,13 @@
 // Exercise 3-1. Our binary search makes two tests inside the loop, when one would suffice (at the price of more tests outside.) Write a version with only one test inside the loop and measure the difference in run-time.
 
+The function searches a sorted, ascending array. It keeps low and high as the range where x could still be.
+It checks the middle element while more than on possible solution remains (low < high)
+If x > v[mid], then x must be to the right, so it discards the left half including mid by setting low = mid + 1
+Otherwise, x is either at mid or to its left, so it keeps that part by setting high = mid
+
+Each step cuts the remaining range in half. When low == high, there's just one candidate position left.
+The final check returns that index if v[low] == x; otherwise it returns -1. The n >0 guard prevents checking an element where the array is empty.
+
 Notes
 Zach hint:
 try letting the loop narrow the range down until there is only one spot left and check for a match once you are outside
