@@ -1,5 +1,13 @@
 // Exercise 3-1. Our binary search makes two tests inside the loop, when one would suffice (at the price of more tests outside.) Write a version with only one test inside the loop and measure the difference in run-time.
 
+Notes
+Zach hint:
+try letting the loop narrow the range down until there is only one spot left and check for a match once you are outside
+ try removing the break and doing just one comparison inside the loop to narrow low and high down until they meet then check if the element at the final spot is the same
+
+Solution:
+loop while low < high using only if (x <= v[mid]) high = mid; else low = mid + 1; (without printing inside the loop) then return low after the loop if v[low] == x or -1 otherwise
+
 The function searches a sorted, ascending array. It keeps low and high as the range where x could still be.
 It checks the middle element while more than on possible solution remains (low < high)
 If x > v[mid], then x must be to the right, so it discards the left half including mid by setting low = mid + 1
@@ -8,13 +16,6 @@ Otherwise, x is either at mid or to its left, so it keeps that part by setting h
 Each step cuts the remaining range in half. When low == high, there's just one candidate position left.
 The final check returns that index if v[low] == x; otherwise it returns -1. The n >0 guard prevents checking an element where the array is empty.
 
-Notes
-Zach hint:
-try letting the loop narrow the range down until there is only one spot left and check for a match once you are outside
- try removing the break and doing just one comparison inside the loop to narrow low and high down until they meet then check if the element at the final spot is the same
-
-Solution:
-loop while low < high using only if (x <= v[mid]) high = mid; else low = mid + 1; (without printing inside the loop) then return low after the loop if v[low] == x or -1 otherwise
 
 Question: How to remove one of the tests and put it outside?
 
